@@ -1,3 +1,4 @@
+import { Tabs } from '@sopt-mds/ui';
 import dayjs from 'dayjs';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -9,12 +10,11 @@ import IcPlace from '@/assets/icons/IcPlace.svg';
 import Chip from '@/components/common/Chip';
 import ListWrapper from '@/components/common/ListWrapper';
 import Loading from '@/components/common/Loading';
-import PartFilter from '@/components/common/PartFilter';
 import { PATH } from '@/constants/path';
 import { currentGenerationState } from '@/recoil/atom';
 import { deleteSession } from '@/services/api/lecture';
 import { useGetSessionList } from '@/services/api/lecture/query';
-import { allPartTranslator } from '@/utils/translator';
+import { allPartTranslator, partList } from '@/utils/translator';
 
 import { StActionButton, StListHeader, StListItem } from './style';
 
@@ -79,11 +79,19 @@ function SessionList() {
     <>
       <StListHeader>
         <h1>출석 세션</h1>
-        <PartFilter
-          selected={selectedPart}
-          onChangePart={onChangePart}
-          isAllPart
-        />
+        <Tabs<PART>
+          value={selectedPart}
+          onValueChange={onChangePart}
+          size="medium"
+          variant="hug">
+          <Tabs.List>
+            {partList.map((part) => (
+              <Tabs.Trigger key={part} value={part}>
+                {allPartTranslator[part]}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+        </Tabs>
         <p>총 {lectureData.length}개</p>
       </StListHeader>
       <ListWrapper>

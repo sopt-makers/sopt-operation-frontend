@@ -1,4 +1,5 @@
 import '@sopt-makers/ui/dist/index.css';
+import '@sopt-mds/ui/index.css';
 
 import { Global, ThemeProvider } from '@emotion/react';
 import { DialogProvider, ToastProvider } from '@sopt-makers/ui';

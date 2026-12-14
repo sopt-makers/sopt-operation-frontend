@@ -1,7 +1,8 @@
 import styled from '@emotion/styled';
 import { colors } from '@sopt-makers/colors';
 import { fontsObject } from '@sopt-makers/fonts';
-import { SelectV2, Tab } from '@sopt-makers/ui';
+import { SelectV2 } from '@sopt-makers/ui';
+import { Tabs } from '@sopt-mds/ui';
 import { useEffect, useState } from 'react';
 
 import { IcPaginationLeft, IcPaginationRight } from '@/assets/icons';
@@ -19,7 +20,10 @@ import {
 import { useFetchBannerList } from '@/services/api/banner/query';
 import { getBannerSort, getBannerStatus } from '@/utils';
 import { BANNER_STATUS_LIST } from '@/utils/alarm';
-import { bannerStatusTranslator } from '@/utils/translator';
+import {
+  bannerStatusTranslator,
+  getBannerStatusCount,
+} from '@/utils/translator';
 
 const CLOSE_MODAL = -1;
 export const CREATE_MODAL = 0;
@@ -45,6 +49,10 @@ const BannerAdminPage = () => {
     getBannerSort(filter),
     currentPage,
     DEFAULT_BANNER_LIST_LIMIT,
+  );
+
+  const bannerStatusCount = getBannerStatusCount(
+    entireBannerList?.banners ?? [],
   );
 
   const bannerList = Array.isArray(selectedTabBannerList?.banners)
@@ -117,15 +125,22 @@ const BannerAdminPage = () => {
       <StWrapper>
         <StTitle>광고 배너 관리</StTitle>
         <StLayout>
-          <Tab<BANNER_STATUS>
-            style="primary"
-            size="md"
-            tabItems={BANNER_STATUS_LIST}
-            translator={bannerStatusTranslator(entireBannerList?.banners ?? [])}
-            selectedInitial={tab}
-            onChange={handleChangeTab}
-            css={{ marginTop: 'auto', gap: '2.6rem' }}
-          />
+          <Tabs<BANNER_STATUS>
+            value={tab}
+            onValueChange={handleChangeTab}
+            size="medium"
+            variant="hug">
+            <Tabs.List divider={false}>
+              {BANNER_STATUS_LIST.map((status) => (
+                <Tabs.Trigger
+                  key={status}
+                  value={status}
+                  tag={bannerStatusCount[status]}>
+                  {bannerStatusTranslator[status]}
+                </Tabs.Trigger>
+              ))}
+            </Tabs.List>
+          </Tabs>
           <SelectV2.Root
             visibleOptions={3}
             onChange={(value) => handleSelectFilter(value as BANNER_FILTER)}

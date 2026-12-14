@@ -8,14 +8,6 @@ export const StPageHeader = styled.div`
     color: ${colors.gray10};
     margin: 8px 0 49px 0;
   }
-  hr {
-    border: none;
-    margin: 0;
-    border-top: 1px solid ${colors.gray800};
-    position: absolute;
-    left: 0;
-    width: 100vw;
-  }
   p {
     ${fontsObject.TITLE_6_16_SB}
     color: ${colors.gray200};

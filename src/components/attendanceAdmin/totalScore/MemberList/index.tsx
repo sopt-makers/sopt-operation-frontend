@@ -1,16 +1,20 @@
+import { Tabs } from '@sopt-mds/ui';
 import { RefObject, useRef, useState } from 'react';
 import { useRecoilValue } from 'recoil';
 
 import Chip from '@/components/common/Chip';
 import ListWrapper from '@/components/common/ListWrapper';
 import Loading from '@/components/common/Loading';
-import PartFilter from '@/components/common/PartFilter';
 import { PAGE_SIZE } from '@/data/queryData';
 import useObserver from '@/hooks/useObserver';
 import { currentGenerationState } from '@/recoil/atom';
 import { useGetInfiniteMemberList } from '@/services/api/member/query';
 import { precision } from '@/utils';
 import { getPartValue, partTranslator } from '@/utils/session';
+import {
+  partList,
+  partTranslator as partLabelTranslator,
+} from '@/utils/translator';
 
 import MemberDetail from '../MemberDetail';
 import { StListItem, StPageHeader } from './style';
@@ -57,7 +61,19 @@ function MemberList() {
     <>
       <StPageHeader>
         <h1>출석 총점</h1>
-        <PartFilter selected={selectedPart} onChangePart={onChangePart} />
+        <Tabs<PART>
+          value={selectedPart}
+          onValueChange={onChangePart}
+          size="medium"
+          variant="hug">
+          <Tabs.List>
+            {partList.map((part) => (
+              <Tabs.Trigger key={part} value={part}>
+                {partLabelTranslator[part]}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+        </Tabs>
         <p>총 {totalCount}명</p>
       </StPageHeader>
       <ListWrapper>

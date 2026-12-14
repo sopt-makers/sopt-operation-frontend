@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 import { colors } from '@sopt-makers/colors';
 import { fontsObject } from '@sopt-makers/fonts';
+import { Tabs } from '@sopt-mds/ui';
 import dayjs from 'dayjs';
 import { useRouter } from 'next/router';
 import { ReactNode, RefObject, useRef, useState } from 'react';
@@ -15,7 +16,6 @@ import ListActionButton from '@/components/common/ListActionButton';
 import ListWrapper from '@/components/common/ListWrapper';
 import Loading from '@/components/common/Loading';
 import Modal from '@/components/common/modal';
-import PartFilter from '@/components/common/PartFilter';
 import Select from '@/components/session/Select';
 import { PAGE_SIZE } from '@/data/queryData';
 import { attendanceInit, attendanceOptions } from '@/data/sessionData';
@@ -32,7 +32,12 @@ import {
 } from '@/services/api/lecture/query';
 import { addPlus, precision } from '@/utils';
 import { ACTIVITY_GENERATION } from '@/utils/generation';
-import { allPartTranslator, attributeTranslator } from '@/utils/translator';
+import {
+  allPartTranslator,
+  attributeTranslator,
+  partList,
+  partTranslator,
+} from '@/utils/translator';
 
 interface ChangedUpdatedStatus {
   memberId: number;
@@ -257,7 +262,19 @@ function SessionDetailPage() {
             <Chip text={attributeTranslator[session.attribute]} />
           </div>
           {session.part === 'ALL' && (
-            <PartFilter selected={selectedPart} onChangePart={onChangePart} />
+            <Tabs<PART>
+              value={selectedPart}
+              onValueChange={onChangePart}
+              size="medium"
+              variant="hug">
+              <Tabs.List>
+                {partList.map((part) => (
+                  <Tabs.Trigger key={part} value={part}>
+                    {partTranslator[part]}
+                  </Tabs.Trigger>
+                ))}
+              </Tabs.List>
+            </Tabs>
           )}
           <div className="attendances">
             <p>총 {totalCount}명</p>

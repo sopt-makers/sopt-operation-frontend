@@ -1,8 +1,8 @@
+import { Tabs } from '@sopt-mds/ui';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import { StListHeader } from '@/components/attendanceAdmin/session/SessionList/style';
-import FilterButton from '@/components/common/FilterButton';
 import { usePageLeaveBlocker } from '@/components/org/OrgAdmin/_hooks/usePageLeaveBlocker';
 import { EXEC_TYPE, ORG_ADMIN_LIST } from '@/utils/org';
 
@@ -40,11 +40,19 @@ function OrgAdmin() {
     <>
       <StListHeader>
         <h1>공홈 관리</h1>
-        <FilterButton
-          list={ORG_ADMIN_LIST}
-          selected={selectedPart}
-          onChange={onChangePart}
-        />
+        <Tabs<ORG_ADMIN>
+          value={selectedPart}
+          onValueChange={onChangePart}
+          size="medium"
+          variant="hug">
+          <Tabs.List>
+            {ORG_ADMIN_LIST.map((item) => (
+              <Tabs.Trigger key={item} value={item}>
+                {item}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+        </Tabs>
       </StListHeader>
       <FormProvider {...methods}>
         <form noValidate>

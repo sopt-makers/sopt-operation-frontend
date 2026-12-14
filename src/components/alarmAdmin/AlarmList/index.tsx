@@ -1,5 +1,5 @@
 import { Tag } from '@sopt-makers/ui';
-import { Tab } from '@sopt-makers/ui';
+import { Tabs } from '@sopt-mds/ui';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 
@@ -70,15 +70,19 @@ function AlarmList(props: Props) {
     <>
       <StPageHeader>
         <h1>알림 관리</h1>
-        <Tab<ALARM_STATUS>
-          style="primary"
-          size="md"
-          tabItems={ALARM_STATUS_LIST}
-          translator={alarmStatusTranslator}
-          selectedInitial={tab}
-          onChange={onChangeTab}
-        />
-        <hr />
+        <Tabs<ALARM_STATUS>
+          value={tab}
+          onValueChange={onChangeTab}
+          size="medium"
+          variant="hug">
+          <Tabs.List>
+            {ALARM_STATUS_LIST.map((status) => (
+              <Tabs.Trigger key={status} value={status}>
+                {alarmStatusTranslator[status]}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+        </Tabs>
         <p>총 {totalCount}개</p>
       </StPageHeader>
 
