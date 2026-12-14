@@ -13,20 +13,6 @@ export const StDevHStack = styled.div`
     color:  ${colors.gray10};
   }
 `;
-export const StListHeader = styled.header`
-  h1 {
-    ${fontsObject.TITLE_1_32_SB}
-    color: ${colors.gray10};
-    margin-bottom: 41px;
-  }
-  & > p {
-    ${fontsObject.TITLE_6_16_SB}
-    color: ${colors.gray200};
-    margin-top: 55px;
-    margin-bottom: 18px;
-  }
-`;
-
 export const StListItem = styled.li`
   padding: 18px 22px 18px 32px;
   display: flex;

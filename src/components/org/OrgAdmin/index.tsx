@@ -1,8 +1,7 @@
-import { Tabs } from '@sopt-mds/ui';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
-import { StListHeader } from '@/components/attendanceAdmin/session/SessionList/style';
+import TitleSection from '@/components/common/TitleSection';
 import { usePageLeaveBlocker } from '@/components/org/OrgAdmin/_hooks/usePageLeaveBlocker';
 import { EXEC_TYPE, ORG_ADMIN_LIST } from '@/utils/org';
 
@@ -38,22 +37,14 @@ function OrgAdmin() {
 
   return (
     <>
-      <StListHeader>
-        <h1>공홈 관리</h1>
-        <Tabs<ORG_ADMIN>
-          value={selectedPart}
-          onValueChange={onChangePart}
-          size="medium"
-          variant="hug">
-          <Tabs.List>
-            {ORG_ADMIN_LIST.map((item) => (
-              <Tabs.Trigger key={item} value={item}>
-                {item}
-              </Tabs.Trigger>
-            ))}
-          </Tabs.List>
-        </Tabs>
-      </StListHeader>
+      <TitleSection
+        title="공홈 관리"
+        tabs={{
+          items: ORG_ADMIN_LIST.map((item) => ({ value: item, label: item })),
+          value: selectedPart,
+          onChange: onChangePart,
+        }}
+      />
       <FormProvider {...methods}>
         <form noValidate>
           {selectedPart === '공통' ? (

@@ -1,4 +1,3 @@
-import { Tabs } from '@sopt-mds/ui';
 import dayjs from 'dayjs';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -10,13 +9,14 @@ import IcPlace from '@/assets/icons/IcPlace.svg';
 import Chip from '@/components/common/Chip';
 import ListWrapper from '@/components/common/ListWrapper';
 import Loading from '@/components/common/Loading';
+import TitleSection from '@/components/common/TitleSection';
 import { PATH } from '@/constants/path';
 import { currentGenerationState } from '@/recoil/atom';
 import { deleteSession } from '@/services/api/lecture';
 import { useGetSessionList } from '@/services/api/lecture/query';
 import { allPartTranslator, partList } from '@/utils/translator';
 
-import { StActionButton, StListHeader, StListItem } from './style';
+import { StActionButton, StListItem } from './style';
 
 function SessionList() {
   const router = useRouter();
@@ -77,23 +77,18 @@ function SessionList() {
 
   return (
     <>
-      <StListHeader>
-        <h1>출석 세션</h1>
-        <Tabs<PART>
-          value={selectedPart}
-          onValueChange={onChangePart}
-          size="medium"
-          variant="hug">
-          <Tabs.List>
-            {partList.map((part) => (
-              <Tabs.Trigger key={part} value={part}>
-                {allPartTranslator[part]}
-              </Tabs.Trigger>
-            ))}
-          </Tabs.List>
-        </Tabs>
-        <p>총 {lectureData.length}개</p>
-      </StListHeader>
+      <TitleSection
+        title="출석 세션"
+        totalCount={`총 ${lectureData.length}개`}
+        tabs={{
+          items: partList.map((part) => ({
+            value: part,
+            label: allPartTranslator[part],
+          })),
+          value: selectedPart,
+          onChange: onChangePart,
+        }}
+      />
       <ListWrapper>
         {lectureData?.map((lecture) => {
           const {
