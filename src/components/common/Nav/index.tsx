@@ -3,6 +3,7 @@ import { Fragment, useContext } from 'react';
 
 import { IcArrowUpRight } from '@/assets/icons';
 import { adminStatusContext } from '@/components/devTools/AdminContextProvider';
+import { PATH } from '@/constants/path';
 import { MENU_LIST } from '@/utils/nav';
 
 import GenerationDropDown from './GenerationDropDown';
@@ -19,6 +20,10 @@ function Nav() {
             menu.title === '알림 관리' ||
             menu.title === '배너 관리' ||
             menu.title === '지원서 관리',
+        ).map((menu) =>
+          menu.title === '알림 관리'
+            ? { ...menu, subMenu: undefined, path: [PATH.ALARM_GENERAL] }
+            : menu,
         )
       : MENU_LIST;
 

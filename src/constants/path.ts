@@ -5,6 +5,7 @@ export const PATH = {
     `/attendanceAdmin/session/${lectureId}`,
   ATTENDANCE_TOTAL_SCORE: '/attendanceAdmin/totalScore',
   ORG_ADMIN: '/org/org-admin',
+  ALARM_OFFICIAL: '/alarmAdmin/official',
   ALARM_GENERAL: '/alarmAdmin/general',
   BANNER_ADMIN: '/bannerAdmin',
 } as const;

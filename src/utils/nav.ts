@@ -47,7 +47,8 @@ export const MENU_LIST = [
   {
     title: '알림 관리',
     MenuIcon: IcAlarmMenu,
-    path: [PATH.ALARM_GENERAL],
+    subMenu: ['공식 공지', '일반 알림'],
+    path: [PATH.ALARM_OFFICIAL, PATH.ALARM_GENERAL],
   },
   {
     title: '배너 관리',
