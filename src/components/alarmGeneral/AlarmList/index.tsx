@@ -69,7 +69,7 @@ function AlarmList(props: Props) {
   return (
     <>
       <TitleSection
-        title="알림 관리"
+        title="일반 알림"
         totalCount={`총 ${totalCount}개`}
         tabs={{
           items: ALARM_STATUS_LIST.map((status) => ({
