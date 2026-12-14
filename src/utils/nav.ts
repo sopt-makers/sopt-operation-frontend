@@ -47,7 +47,7 @@ export const MENU_LIST = [
   {
     title: '알림 관리',
     MenuIcon: IcAlarmMenu,
-    path: [PATH.ALARM_ADMIN],
+    path: [PATH.ALARM_GENERAL],
   },
   {
     title: '배너 관리',

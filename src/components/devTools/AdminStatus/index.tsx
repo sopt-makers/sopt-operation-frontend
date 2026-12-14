@@ -31,7 +31,7 @@ function AdminStatusDevtools() {
       setStatus(newStatus);
       sessionStorage.setItem('adminStatus', newStatus);
       if (newStatus === 'MAKERS') {
-        router.push(PATH.ALARM_ADMIN);
+        router.push(PATH.ALARM_GENERAL);
       }
     } else {
       console.error('유효하지 않은 권한입니다.');
