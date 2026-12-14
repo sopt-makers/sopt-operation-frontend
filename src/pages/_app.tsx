@@ -2,7 +2,9 @@ import '@sopt-makers/ui/dist/index.css';
 import '@sopt-mds/ui/index.css';
 
 import { Global, ThemeProvider } from '@emotion/react';
+import styled from '@emotion/styled';
 import { DialogProvider, ToastProvider } from '@sopt-makers/ui';
+import { SnackBarProvider } from '@sopt-mds/ui';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -50,12 +52,16 @@ export default function App({ Component, pageProps }: AppProps) {
             <RecoilRoot>
               <ThemeProvider theme={theme}>
                 <ToastProvider>
-                  <DialogProvider>
-                    <Global styles={global} />
-                    <Layout>
-                      <Component {...pageProps} />
-                    </Layout>
-                  </DialogProvider>
+                  <StSnackBarArea>
+                    <SnackBarProvider>
+                      <DialogProvider>
+                        <Global styles={global} />
+                        <Layout>
+                          <Component {...pageProps} />
+                        </Layout>
+                      </DialogProvider>
+                    </SnackBarProvider>
+                  </StSnackBarArea>
                 </ToastProvider>
               </ThemeProvider>
             </RecoilRoot>
@@ -66,3 +72,13 @@ export default function App({ Component, pageProps }: AppProps) {
     </>
   );
 }
+
+const StSnackBarArea = styled.div`
+  display: contents;
+
+  & > div:has(> [role='status'], > [role='alert']) {
+    top: auto;
+    bottom: 32px;
+    left: 212px;
+  }
+`;

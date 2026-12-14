@@ -34,7 +34,7 @@ function LoginPage() {
       router.replace(
         sessionStorage.getItem('adminStatus') !== 'MAKERS'
           ? PATH.ATTENDANCE_SESSION
-          : PATH.ALARM_ADMIN,
+          : PATH.ALARM_GENERAL,
       );
     }
   }, [router]);

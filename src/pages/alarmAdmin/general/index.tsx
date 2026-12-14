@@ -10,14 +10,14 @@ import {
 import { useState } from 'react';
 import { useRecoilValue } from 'recoil';
 
-import AlarmList from '@/components/alarmAdmin/AlarmList';
-import CreateAlarmModal from '@/components/alarmAdmin/CreateAlarmModal';
+import AlarmList from '@/components/alarmAdmin/alarmGeneral/AlarmList';
+import CreateAlarmModal from '@/components/alarmAdmin/alarmGeneral/CreateAlarmModal';
 import Loading from '@/components/common/Loading';
 import Modal from '@/components/common/modal';
 import { currentGenerationState } from '@/recoil/atom';
 import { useGetAlarmList } from '@/services/api/alarm/query';
 
-function AlarmAdminPage() {
+function AlarmGeneralPage() {
   const [tab, setTab] = useState<ALARM_STATUS>('ALL');
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [isAlarmOptionButtonListOpen, setIsAlarmOptionButtonListOpen] =
@@ -104,7 +104,7 @@ function AlarmAdminPage() {
   );
 }
 
-export default AlarmAdminPage;
+export default AlarmGeneralPage;
 
 const FloatingButton = styled.button<{
   isAlarmOptionButtonListOpen: boolean;
