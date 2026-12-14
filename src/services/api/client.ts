@@ -1,6 +1,7 @@
 import axios, { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios';
 
 import config from '@/configs/config';
+import { PATH } from '@/constants/path';
 import { destroyToken, getAuthHeader, getToken } from '@/utils/auth';
 
 import { reissueAccessToken } from './auth';
@@ -36,7 +37,7 @@ const orgClient: AxiosInstance = axios.create(orgAxiosConfig);
 client.interceptors.request.use(
   async (config) => {
     if (window.location.pathname !== '/' && !getToken('ACCESS')) {
-      window.location.replace('/');
+      window.location.replace(PATH.LOGIN);
     } else {
       config.headers.Authorization = getAuthHeader().Authorization;
     }
@@ -57,20 +58,20 @@ client.interceptors.response.use(
         case 400:
           if (error?.config?.headers['Reissue-Request']) {
             destroyToken('ACCESS');
-            window.location.replace('/');
+            window.location.replace(PATH.LOGIN);
           }
           error.message = '요청을 처리하는데 실패했어요';
           return Promise.reject(error);
         case 401:
           if (error?.config?.headers['Reissue-Request']) {
             destroyToken('ACCESS');
-            window.location.replace('/');
+            window.location.replace(PATH.LOGIN);
             return;
           }
           const reissueResult = await reissueAccessToken();
           if (reissueResult && !reissueResult.success) {
             destroyToken('ACCESS');
-            window.location.replace('/');
+            window.location.replace(PATH.LOGIN);
             return;
           }
           if (error.config) {

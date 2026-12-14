@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 
 import AdminStatusDevtools from '@/components/devTools/AdminStatus';
+import { PATH } from '@/constants/path';
 
 import { StHeader } from './style';
 
@@ -9,7 +10,7 @@ function Header() {
 
   const logout = () => {
     sessionStorage.clear();
-    router.replace('/');
+    router.replace(PATH.LOGIN);
   };
 
   return (

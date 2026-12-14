@@ -10,6 +10,7 @@ import Chip from '@/components/common/Chip';
 import ListWrapper from '@/components/common/ListWrapper';
 import Loading from '@/components/common/Loading';
 import PartFilter from '@/components/common/PartFilter';
+import { PATH } from '@/constants/path';
 import { currentGenerationState } from '@/recoil/atom';
 import { deleteSession } from '@/services/api/lecture';
 import { useGetSessionList } from '@/services/api/lecture/query';
@@ -43,7 +44,7 @@ function SessionList() {
   }, [data, error, isError, router]);
 
   const handleManageClick = (lectureId: number): void => {
-    router.push(`/attendanceAdmin/session/${lectureId}`);
+    router.push(PATH.ATTENDANCE_SESSION_DETAIL(lectureId));
   };
 
   const onChangePart = (part: PART): void => {
