@@ -10,8 +10,8 @@ import {
 import { useState } from 'react';
 import { useRecoilValue } from 'recoil';
 
-import AlarmList from '@/components/alarmGeneral/AlarmList';
-import CreateAlarmModal from '@/components/alarmGeneral/CreateAlarmModal';
+import AlarmList from '@/components/alarmAdmin/alarmGeneral/AlarmList';
+import CreateAlarmModal from '@/components/alarmAdmin/alarmGeneral/CreateAlarmModal';
 import Loading from '@/components/common/Loading';
 import Modal from '@/components/common/modal';
 import { currentGenerationState } from '@/recoil/atom';
