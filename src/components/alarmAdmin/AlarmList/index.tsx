@@ -1,5 +1,4 @@
 import { Tag } from '@sopt-makers/ui';
-import { Tab } from '@sopt-makers/ui';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 
@@ -7,12 +6,13 @@ import IcMore from '@/assets/icons/IcMore.svg';
 import { StActionButton } from '@/components/attendanceAdmin/session/SessionList/style';
 import ListWrapper from '@/components/common/ListWrapper';
 import Modal from '@/components/common/modal';
+import TitleSection from '@/components/common/TitleSection';
 import { deleteAlarm } from '@/services/api/alarm';
 import { ALARM_STATUS_LIST } from '@/utils/alarm';
 import { alarmStatusTranslator } from '@/utils/translator';
 
 import ShowAlarmModal from '../ShowAlarmModal';
-import { StListItem, StPageHeader } from './style';
+import { StListItem } from './style';
 
 interface Props {
   alarmList: Alarm[];
@@ -68,19 +68,18 @@ function AlarmList(props: Props) {
 
   return (
     <>
-      <StPageHeader>
-        <h1>알림 관리</h1>
-        <Tab<ALARM_STATUS>
-          style="primary"
-          size="md"
-          tabItems={ALARM_STATUS_LIST}
-          translator={alarmStatusTranslator}
-          selectedInitial={tab}
-          onChange={onChangeTab}
-        />
-        <hr />
-        <p>총 {totalCount}개</p>
-      </StPageHeader>
+      <TitleSection
+        title="알림 관리"
+        totalCount={`총 ${totalCount}개`}
+        tabs={{
+          items: ALARM_STATUS_LIST.map((status) => ({
+            value: status,
+            label: alarmStatusTranslator[status],
+          })),
+          value: tab,
+          onChange: onChangeTab,
+        }}
+      />
 
       <ListWrapper>
         {alarmList.map((alarm) => (

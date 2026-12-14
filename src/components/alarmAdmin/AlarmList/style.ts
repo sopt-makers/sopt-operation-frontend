@@ -2,27 +2,6 @@ import styled from '@emotion/styled';
 import { colors } from '@sopt-makers/colors';
 import { fontsObject } from '@sopt-makers/fonts';
 
-export const StPageHeader = styled.div`
-  h1 {
-    ${fontsObject.TITLE_1_32_SB}
-    color: ${colors.gray10};
-    margin: 8px 0 49px 0;
-  }
-  hr {
-    border: none;
-    margin: 0;
-    border-top: 1px solid ${colors.gray800};
-    position: absolute;
-    left: 0;
-    width: 100vw;
-  }
-  p {
-    ${fontsObject.TITLE_6_16_SB}
-    color: ${colors.gray200};
-    margin: 56px 0 18px 18px;
-  }
-`;
-
 export const StListItem = styled.li`
   display: flex;
   align-items: center;

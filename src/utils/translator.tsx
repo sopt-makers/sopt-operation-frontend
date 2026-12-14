@@ -1,6 +1,3 @@
-import { ReactNode } from 'react';
-
-import CountTag from '@/components/bannerAdmin/CountTag/CountTag';
 export const partList: PART[] = [
   'ALL',
   'PLAN',
@@ -44,35 +41,25 @@ export const alarmStatusTranslator: Record<ALARM_STATUS, string> = {
   COMPLETED: '발송 완료',
 };
 
-export const bannerStatusTranslator: (
+export const bannerStatusTranslator: Record<BANNER_STATUS, string> = {
+  all: '전체',
+  reserved: '진행 예정',
+  in_progress: '진행 중',
+  done: '진행 완료',
+};
+
+export const getBannerStatusCount = (
   bannerList: Banner[],
-) => Record<BANNER_STATUS, ReactNode> = (bannerList) => {
+): Record<BANNER_STATUS, string> => {
   const banners = Array.isArray(bannerList) ? bannerList : [];
-
-  const countByStatus = {
-    all: banners.length,
-    reserved: banners.filter((b) => b.status === 'reserved').length,
-    in_progress: banners.filter((b) => b.status === 'in_progress').length,
-    done: banners.filter((b) => b.status === 'done').length,
-  };
-
-  const renderTab = (label: string, status: BANNER_STATUS) => (
-    <div
-      css={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '0.4rem',
-      }}>
-      {label}
-      <CountTag status={status}>{countByStatus[status]}</CountTag>
-    </div>
-  );
+  const countOf = (status: Exclude<BANNER_STATUS, 'all'>) =>
+    String(banners.filter((b) => b.status === status).length);
 
   return {
-    all: renderTab('전체', 'all'),
-    reserved: renderTab('진행 예정', 'reserved'),
-    in_progress: renderTab('진행 중', 'in_progress'),
-    done: renderTab('진행 완료', 'done'),
+    all: String(banners.length),
+    reserved: countOf('reserved'),
+    in_progress: countOf('in_progress'),
+    done: countOf('done'),
   };
 };
 

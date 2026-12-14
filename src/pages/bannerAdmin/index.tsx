@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { colors } from '@sopt-makers/colors';
 import { fontsObject } from '@sopt-makers/fonts';
-import { SelectV2, Tab } from '@sopt-makers/ui';
+import { SelectV2 } from '@sopt-makers/ui';
 import { useEffect, useState } from 'react';
 
 import { IcPaginationLeft, IcPaginationRight } from '@/assets/icons';
@@ -10,6 +10,7 @@ import CreateBannerModal from '@/components/bannerAdmin/CreateBannerModal';
 import Header from '@/components/bannerAdmin/Header/Header';
 import FloatingButton from '@/components/common/FloatingButton';
 import Modal from '@/components/common/modal';
+import TitleSection from '@/components/common/TitleSection';
 import {
   BANNER_TAB_FILTER_LIST,
   DEFAULT_BANNER_LIST_LIMIT,
@@ -19,7 +20,10 @@ import {
 import { useFetchBannerList } from '@/services/api/banner/query';
 import { getBannerSort, getBannerStatus } from '@/utils';
 import { BANNER_STATUS_LIST } from '@/utils/alarm';
-import { bannerStatusTranslator } from '@/utils/translator';
+import {
+  bannerStatusTranslator,
+  getBannerStatusCount,
+} from '@/utils/translator';
 
 const CLOSE_MODAL = -1;
 export const CREATE_MODAL = 0;
@@ -45,6 +49,10 @@ const BannerAdminPage = () => {
     getBannerSort(filter),
     currentPage,
     DEFAULT_BANNER_LIST_LIMIT,
+  );
+
+  const bannerStatusCount = getBannerStatusCount(
+    entireBannerList?.banners ?? [],
   );
 
   const bannerList = Array.isArray(selectedTabBannerList?.banners)
@@ -115,49 +123,51 @@ const BannerAdminPage = () => {
   return (
     <>
       <StWrapper>
-        <StTitle>광고 배너 관리</StTitle>
-        <StLayout>
-          <Tab<BANNER_STATUS>
-            style="primary"
-            size="md"
-            tabItems={BANNER_STATUS_LIST}
-            translator={bannerStatusTranslator(entireBannerList?.banners ?? [])}
-            selectedInitial={tab}
-            onChange={handleChangeTab}
-            css={{ marginTop: 'auto', gap: '2.6rem' }}
-          />
-          <SelectV2.Root
-            visibleOptions={3}
-            onChange={(value) => handleSelectFilter(value as BANNER_FILTER)}
-            defaultValue={{
-              value: BANNER_TAB_FILTER_LIST[0],
-              label: BANNER_TAB_FILTER_LIST[0],
-            }}
-            type="text">
-            <SelectV2.Trigger>
-              <SelectV2.TriggerContent
-                placeholder={filter}
-                css={{
-                  '& > p': {
-                    whiteSpace: 'nowrap',
-                  },
-                  marginBottom: '1.2rem',
-                }}
-              />
-            </SelectV2.Trigger>
-            <SelectV2.Menu>
-              {BANNER_TAB_FILTER_LIST.map((filterItem) => (
-                <SelectV2.MenuItem
-                  key={filterItem}
-                  option={{ value: filterItem, label: filterItem }}
-                  onClick={() =>
-                    handleSelectFilter(filterItem as BANNER_FILTER)
-                  }
+        <TitleSection
+          title="광고 배너 관리"
+          action={
+            <SelectV2.Root
+              visibleOptions={3}
+              onChange={(value) => handleSelectFilter(value as BANNER_FILTER)}
+              defaultValue={{
+                value: BANNER_TAB_FILTER_LIST[0],
+                label: BANNER_TAB_FILTER_LIST[0],
+              }}
+              type="text">
+              <SelectV2.Trigger>
+                <SelectV2.TriggerContent
+                  placeholder={filter}
+                  css={{
+                    '& > p': {
+                      whiteSpace: 'nowrap',
+                    },
+                    marginBottom: '1.2rem',
+                  }}
                 />
-              ))}
-            </SelectV2.Menu>
-          </SelectV2.Root>
-        </StLayout>
+              </SelectV2.Trigger>
+              <SelectV2.Menu>
+                {BANNER_TAB_FILTER_LIST.map((filterItem) => (
+                  <SelectV2.MenuItem
+                    key={filterItem}
+                    option={{ value: filterItem, label: filterItem }}
+                    onClick={() =>
+                      handleSelectFilter(filterItem as BANNER_FILTER)
+                    }
+                  />
+                ))}
+              </SelectV2.Menu>
+            </SelectV2.Root>
+          }
+          tabs={{
+            items: BANNER_STATUS_LIST.map((status) => ({
+              value: status,
+              label: bannerStatusTranslator[status],
+              tag: bannerStatusCount[status],
+            })),
+            value: tab,
+            onChange: handleChangeTab,
+          }}
+        />
         <StBannerList>
           <Header />
           <StBannerListWrapper>
@@ -208,19 +218,6 @@ const StWrapper = styled.div`
 
   flex-direction: column;
   gap: 4.9rem;
-`;
-
-const StLayout = styled.div`
-  display: flex;
-
-  align-items: center;
-
-  border-bottom: 1px solid ${colors.gray800};
-`;
-
-const StTitle = styled.h1`
-  color: ${colors.white};
-  ${fontsObject.TITLE_1_32_SB}
 `;
 
 const StBannerList = styled.div`

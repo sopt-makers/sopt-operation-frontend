@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 
 import { IcNewDropdown } from '@/assets/icons';
+import { PATH } from '@/constants/path';
 import { useRecoilGenerationSSR } from '@/hooks/useRecoilGenerationSSR';
 import { GENERATION_INFO } from '@/utils/nav';
 
@@ -24,7 +25,7 @@ function GenerationDropDown() {
     setIsDropdownOn(false);
     const pathSegments = router.asPath.split('/');
     if (pathSegments[pathSegments.length - 1].match(/^\d+$/)) {
-      router.push('/attendanceAdmin/session');
+      router.push(PATH.ATTENDANCE_SESSION);
     }
   };
 

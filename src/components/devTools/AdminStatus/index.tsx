@@ -4,6 +4,7 @@ import { useContext, useEffect, useState } from 'react';
 import DropDown from '@/components/common/DropDown';
 import OptionTemplate from '@/components/common/OptionTemplate';
 import Selector from '@/components/common/Selector';
+import { PATH } from '@/constants/path';
 
 import { adminStatusContext } from '../AdminContextProvider';
 import { StAdminStatusContainer } from './style';
@@ -30,7 +31,7 @@ function AdminStatusDevtools() {
       setStatus(newStatus);
       sessionStorage.setItem('adminStatus', newStatus);
       if (newStatus === 'MAKERS') {
-        router.push('/alarmAdmin');
+        router.push(PATH.ALARM_ADMIN);
       }
     } else {
       console.error('유효하지 않은 권한입니다.');

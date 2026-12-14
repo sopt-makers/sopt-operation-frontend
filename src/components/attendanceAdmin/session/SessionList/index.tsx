@@ -9,13 +9,14 @@ import IcPlace from '@/assets/icons/IcPlace.svg';
 import Chip from '@/components/common/Chip';
 import ListWrapper from '@/components/common/ListWrapper';
 import Loading from '@/components/common/Loading';
-import PartFilter from '@/components/common/PartFilter';
+import TitleSection from '@/components/common/TitleSection';
+import { PATH } from '@/constants/path';
 import { currentGenerationState } from '@/recoil/atom';
 import { deleteSession } from '@/services/api/lecture';
 import { useGetSessionList } from '@/services/api/lecture/query';
-import { allPartTranslator } from '@/utils/translator';
+import { allPartTranslator, partList } from '@/utils/translator';
 
-import { StActionButton, StListHeader, StListItem } from './style';
+import { StActionButton, StListItem } from './style';
 
 function SessionList() {
   const router = useRouter();
@@ -43,7 +44,7 @@ function SessionList() {
   }, [data, error, isError, router]);
 
   const handleManageClick = (lectureId: number): void => {
-    router.push(`/attendanceAdmin/session/${lectureId}`);
+    router.push(PATH.ATTENDANCE_SESSION_DETAIL(lectureId));
   };
 
   const onChangePart = (part: PART): void => {
@@ -76,15 +77,18 @@ function SessionList() {
 
   return (
     <>
-      <StListHeader>
-        <h1>출석 세션</h1>
-        <PartFilter
-          selected={selectedPart}
-          onChangePart={onChangePart}
-          isAllPart
-        />
-        <p>총 {lectureData.length}개</p>
-      </StListHeader>
+      <TitleSection
+        title="출석 세션"
+        totalCount={`총 ${lectureData.length}개`}
+        tabs={{
+          items: partList.map((part) => ({
+            value: part,
+            label: allPartTranslator[part],
+          })),
+          value: selectedPart,
+          onChange: onChangePart,
+        }}
+      />
       <ListWrapper>
         {lectureData?.map((lecture) => {
           const {

@@ -10,6 +10,7 @@ import { SoptMainLogo } from '@/assets/icons/SoptLogos';
 import Button from '@/components/common/Button';
 import Loading from '@/components/common/Loading';
 import { adminStatusContext } from '@/components/devTools/AdminContextProvider';
+import { PATH } from '@/constants/path';
 import useInput from '@/hooks/useInput';
 import { userLogin } from '@/services/api/auth';
 import { user as userState } from '@/store/globalStore';
@@ -32,8 +33,8 @@ function LoginPage() {
     if (getToken('ACCESS')) {
       router.replace(
         sessionStorage.getItem('adminStatus') !== 'MAKERS'
-          ? '/attendanceAdmin/session'
-          : '/alarmAdmin',
+          ? PATH.ATTENDANCE_SESSION
+          : PATH.ALARM_ADMIN,
       );
     }
   }, [router]);
@@ -52,8 +53,8 @@ function LoginPage() {
         sessionStorage.setItem('adminStatus', result.adminStatus);
         router.replace(
           result.adminStatus !== 'MAKERS'
-            ? '/attendanceAdmin/session'
-            : '/bannerAdmin',
+            ? PATH.ATTENDANCE_SESSION
+            : PATH.BANNER_ADMIN,
         );
       }
     }

@@ -4,16 +4,20 @@ import { useRecoilValue } from 'recoil';
 import Chip from '@/components/common/Chip';
 import ListWrapper from '@/components/common/ListWrapper';
 import Loading from '@/components/common/Loading';
-import PartFilter from '@/components/common/PartFilter';
+import TitleSection from '@/components/common/TitleSection';
 import { PAGE_SIZE } from '@/data/queryData';
 import useObserver from '@/hooks/useObserver';
 import { currentGenerationState } from '@/recoil/atom';
 import { useGetInfiniteMemberList } from '@/services/api/member/query';
 import { precision } from '@/utils';
 import { getPartValue, partTranslator } from '@/utils/session';
+import {
+  partList,
+  partTranslator as partLabelTranslator,
+} from '@/utils/translator';
 
 import MemberDetail from '../MemberDetail';
-import { StListItem, StPageHeader } from './style';
+import { StListItem } from './style';
 
 function MemberList() {
   const [selectedPart, setSelectedPart] = useState<PART>('ALL');
@@ -55,11 +59,18 @@ function MemberList() {
 
   return (
     <>
-      <StPageHeader>
-        <h1>출석 총점</h1>
-        <PartFilter selected={selectedPart} onChangePart={onChangePart} />
-        <p>총 {totalCount}명</p>
-      </StPageHeader>
+      <TitleSection
+        title="출석 총점"
+        totalCount={`총 ${totalCount}명`}
+        tabs={{
+          items: partList.map((part) => ({
+            value: part,
+            label: partLabelTranslator[part],
+          })),
+          value: selectedPart,
+          onChange: onChangePart,
+        }}
+      />
       <ListWrapper>
         {members.map(
           (pageMembers, pageIndex) =>

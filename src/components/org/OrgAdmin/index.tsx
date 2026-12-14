@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
-import { StListHeader } from '@/components/attendanceAdmin/session/SessionList/style';
-import FilterButton from '@/components/common/FilterButton';
+import TitleSection from '@/components/common/TitleSection';
 import { usePageLeaveBlocker } from '@/components/org/OrgAdmin/_hooks/usePageLeaveBlocker';
 import { EXEC_TYPE, ORG_ADMIN_LIST } from '@/utils/org';
 
@@ -38,14 +37,14 @@ function OrgAdmin() {
 
   return (
     <>
-      <StListHeader>
-        <h1>공홈 관리</h1>
-        <FilterButton
-          list={ORG_ADMIN_LIST}
-          selected={selectedPart}
-          onChange={onChangePart}
-        />
-      </StListHeader>
+      <TitleSection
+        title="공홈 관리"
+        tabs={{
+          items: ORG_ADMIN_LIST.map((item) => ({ value: item, label: item })),
+          value: selectedPart,
+          onChange: onChangePart,
+        }}
+      />
       <FormProvider {...methods}>
         <form noValidate>
           {selectedPart === '공통' ? (

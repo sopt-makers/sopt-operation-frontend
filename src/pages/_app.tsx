@@ -1,4 +1,5 @@
 import '@sopt-makers/ui/dist/index.css';
+import '@sopt-mds/ui/index.css';
 
 import { Global, ThemeProvider } from '@emotion/react';
 import { DialogProvider, ToastProvider } from '@sopt-makers/ui';
@@ -12,6 +13,7 @@ import { RecoilRoot } from 'recoil';
 
 import Layout from '@/components/common/Layout';
 import { AdminStatusProvider } from '@/components/devTools/AdminContextProvider';
+import { PATH } from '@/constants/path';
 import global from '@/styles/global';
 import theme from '@/styles/theme';
 import { getToken } from '@/utils/auth';
@@ -29,7 +31,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
   useEffect(() => {
     if (!getToken('ACCESS')) {
-      router.replace('/');
+      router.replace(PATH.LOGIN);
     }
   }, [router]);
 

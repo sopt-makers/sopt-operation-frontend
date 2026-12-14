@@ -5,9 +5,7 @@ import {
   IcBannerMenu,
   IcOrgMenu,
 } from '@/assets/icons';
-
-const MAKERS_APPLICATION_URL = 'https://recruiting-admin.sopt.org/';
-const SOPT_APPLICATION_URL = 'https://recruit-admin.sopt.org/';
+import { EXTERNAL_URL, PATH } from '@/constants/path';
 
 export const GENERATION_INFO = [
   { generation: '39', slogan: 'PLAY' },
@@ -38,27 +36,27 @@ export const MENU_LIST = [
     title: '출석 관리',
     MenuIcon: IcAttendanceMenu,
     subMenu: ['출석 세션', '출석 총점'],
-    path: ['/attendanceAdmin/session', '/attendanceAdmin/totalScore'],
+    path: [PATH.ATTENDANCE_SESSION, PATH.ATTENDANCE_TOTAL_SCORE],
   },
   {
     title: '공홈 관리',
     MenuIcon: IcOrgMenu,
     subMenu: ['공식홈페이지'],
-    path: ['/org/org-admin'],
+    path: [PATH.ORG_ADMIN],
   },
   {
     title: '알림 관리',
     MenuIcon: IcAlarmMenu,
-    path: ['/alarmAdmin'],
+    path: [PATH.ALARM_ADMIN],
   },
   {
     title: '배너 관리',
     MenuIcon: IcBannerMenu,
-    path: ['/bannerAdmin'],
+    path: [PATH.BANNER_ADMIN],
   },
   {
     title: '지원서 관리',
     MenuIcon: IcApplicationMenu,
-    path: [MAKERS_APPLICATION_URL, SOPT_APPLICATION_URL],
+    path: [EXTERNAL_URL.MAKERS_APPLICATION, EXTERNAL_URL.SOPT_APPLICATION],
   },
 ];
